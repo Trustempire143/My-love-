@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Stars Background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            animation: glow 2s infinite alternate;
+            background: linear-gradient(45deg, #ff6b9d, #ffd166, #06d6a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(255, 107, 157, 0.5); }
+            to { text-shadow: 0 0 20px rgba(255, 209, 102, 0.8), 
+                            0 0 30px rgba(6, 214, 160, 0.6); }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            color: #a0a0ff;
+        }
+
+        /* Hologram Heart Container */
+        .hologram-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+            margin: 40px 0;
+            perspective: 1000px;
+        }
+
+        .hologram-heart {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            animation: float 4s ease-in-out infinite, 
+                       rotate 20s linear infinite;
+            filter: drop-shadow(0 0 40px rgba(255, 20, 147, 0.7));
+        }
+
+        .hologram-heart::before,
+        .hologram-heart::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 160px;
+            background: linear-gradient(45deg, 
+                rgba(255, 20, 147, 0.8),
+                rgba(255, 105, 180, 0.6),
+                rgba(255, 182, 193, 0.4));
+            border-radius: 50px 50px 0 0;
+            transform-origin: bottom;
+        }
+
+        .hologram-heart::before {
+            left: 50px;
+            transform: rotate(-45deg);
+            box-shadow: 
+                0 0 20px #ff1493,
+                0 0 40px #ff1493,
+                0 0 60px #ff1493,
+                inset 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .hologram-heart::after {
+            left: 50px;
+            transform: rotate(45deg);
+            box-shadow: 
+                0 0 20px #ff69b4,
+                0 0 40px #ff69b4,
+                0 0 60px #ff69b4,
+                inset 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Hologram grid effect */
+        .hologram-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, transparent 49%, rgba(255, 255, 255, 0.1) 50%, transparent 51%),
+                linear-gradient(transparent 49%, rgba(255, 255, 255, 0.1) 50%, transparent 51%);
+            background-size: 20px 20px;
+            border-radius: 50%;
+            animation: gridMove 10s linear infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotateY(0deg); }
+            50% { transform: translateY(-20px) rotateY(180deg); }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+        }
+
+        @keyframes gridMove {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(20px) translateY(20px); }
+        }
+
+        /* Love Message Section */
+        .message-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 800px;
+            color: white;
+        }
+
+        .message-box h2 {
+            color: #ff6b9d;
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+            text-shadow: 0 0 10px rgba(255, 107, 157, 0.5);
+        }
+
+        .message {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: #e6e6ff;
+            margin-bottom: 30px;
+        }
+
+        /* Photo Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .photo-frame {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .photo-frame:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 107, 157, 0.4);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-frame:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Love Button */
+        .love-button {
+            display: block;
+            margin: 40px auto;
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            background: linear-gradient(45deg, #ff6b9d, #ff8e6e);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 107, 157, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.3), 
+                transparent);
+            transition: 0.5s;
+        }
+
+        .love-button:hover::before {
+            left: 100%;
+        }
+
+        .love-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.6),
+                        0 0 30px rgba(255, 107, 157, 0.4);
+        }
+
+        /* Secret Message Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            animation: modalAppear 0.5s ease;
+            color: white;
+            box-shadow: 0 0 50px rgba(255, 20, 147, 0.5);
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.5) rotateX(90deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotateX(0deg);
+            }
+        }
+
+        /* Energy Rings around the hologram */
+        .energy-ring {
+            position: absolute;
+            border: 2px solid;
+            border-radius: 50%;
+            animation: ringPulse 3s infinite;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes ringPulse {
+            0% { 
+                width: 100px; 
+                height: 100px; 
+                opacity: 1; 
+                border-color: #ff1493;
+            }
+            100% { 
+                width: 400px; 
+                height: 400px; 
+                opacity: 0; 
+                border-color: #00ffff;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .message-box, .modal-content {
+                padding: 20px;
+                margin: 20px;
+            }
+            
+            .hologram-heart {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .hologram-heart::before,
+            .hologram-heart::after {
+                width: 75px;
+                height: 120px;
+            }
+            
+            .photo-frame {
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Stars Background -->
+    <div class="stars" id="starsContainer"></div>
+
+    <div class="container">
+        <header>
+            <h1>For My Beautiful Girlfriend 💖</h1>
+            <p class="subtitle">You're the hologram of my heart - glowing, magical, and always there</p>
+        </header>
+
+        <!-- Hologram Heart -->
+        <div class="hologram-container">
+            <div class="hologram-heart">
+                <div class="hologram-grid"></div>
+            </div>
+        </div>
+
+        <div class="message-box">
+            <h2>My Dearest Love,</h2>
+            <div class="message" id="mainMessage">
+                Like this holographic heart that glows with pure energy, 
+                my love for you is eternal, transparent, and full of light. 
+                You illuminate my world with colors I never knew existed. 
+                Every beat of my heart echoes your name, creating a rhythm 
+                that dances through time and space, just like this magical hologram. 💕
+            </div>
+            <div class="gallery">
+                <div class="photo-frame">
+                    <img src="https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Our Memory">
+                </div>
+                <div class="photo-frame">
+                    <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Special Moment">
+                </div>
+                <div class="photo-frame">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Together">
+                </div>
+            </div>
+        </div>
+
+        <button class="love-button" onclick="showSecretMessage()">
+            Touch the Heart Magic 💝
+        </button>
+    </div>
+
+    <!-- Secret Message Modal -->
+    <div class="modal" id="secretModal">
+        <div class="modal-content">
+            <h2 style="color: #ff6b9d; text-shadow: 0 0 10px rgba(255, 107, 157, 0.5);">Just For You, My Love! 🌹</h2>
+            <p id="secretMessage" style="margin: 20px 0; font-size: 1.2rem; color: #e6e6ff;">
+                You are the hologram in my reality - a beautiful illusion that became my truth. 
+                No matter what dimension or reality we're in, my love for you transcends everything. 
+                Like this glowing heart, our love is eternal, radiant, and full of magical energy! 
+                💕 Forever yours in every reality...
+            </p>
+            <button onclick="closeModal()" style="
+                padding: 10px 30px;
+                background: linear-gradient(45deg, #ff6b9d, #ff8e6e);
+                color: white;
+                border: none;
+                border-radius: 25px;
+                cursor: pointer;
+                font-size: 1.1rem;
+                margin-top: 20px;
+            ">Close Magic Portal</button>
+        </div>
+    </div>
+
+    <script>
+        // Create stars background
+        function createStars() {
+            const starsContainer = document.getElementById('starsContainer');
+            const starCount = 150;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                star.style.animationDuration = Math.random() * 2 + 1 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Create energy rings around hologram
+        function createEnergyRings() {
+            const hologramContainer = document.querySelector('.hologram-container');
+            const ringCount = 3;
+            
+            for (let i = 0; i < ringCount; i++) {
+                const ring = document.createElement('div');
+                ring.className = 'energy-ring';
+                ring.style.animationDelay = i + 's';
+                hologramContainer.appendChild(ring);
+                
+                // Create new rings periodically
+                setInterval(() => {
+                    if (hologramContainer.children.length > ringCount + 1) {
+                        hologramContainer.removeChild(hologramContainer.children[1]);
+                    }
+                }, 3000);
+            }
+        }
+
+        // Interactive hologram effects
+        function makeHologramInteractive() {
+            const hologram = document.querySelector('.hologram-heart');
+            
+            hologram.addEventListener('mouseenter', () => {
+                hologram.style.animation = 'float 2s ease-in-out infinite, rotate 10s linear infinite';
+                hologram.style.filter = 'drop-shadow(0 0 60px rgba(255, 20, 147, 1))';
+                
+                // Create particle effect
+                createHeartParticles();
+            });
+            
+            hologram.addEventListener('mouseleave', () => {
+                hologram.style.animation = 'float 4s ease-in-out infinite, rotate 20s linear infinite';
+                hologram.style.filter = 'drop-shadow(0 0 40px rgba(255, 20, 147, 0.7))';
+            });
+            
+            hologram.addEventListener('click', () => {
+                // Create explosion effect
+                createHologramExplosion();
+                // Play magical sound
+                playMagicalSound();
+            });
+        }
+
+        // Create heart particles around hologram
+        function createHeartParticles() {
+            const particles = ['💖', '💕', '💗', '💓', '💞', '💘', '💝'];
+            const hologram = document.querySelector('.hologram-container');
+            
+            for (let i = 0; i < 10; i++) {
+                const particle = document.createElement('div');
+                particle.innerHTML = particles[Math.floor(Math.random() * particles.length)];
+                particle.style.position = 'absolute';
+                particle.style.fontSize = '20px';
+                particle.style.left = '50%';
+                particle.style.top = '50%';
+                particle.style.transform = 'translate(-50%, -50%)';
+                particle.style.zIndex = '5';
+                particle.style.animation = `particleFloat ${Math.random() * 2 + 1}s forwards`;
+                
+                hologram.appendChild(particle);
+                
+                // Remove particle after animation
+                setTimeout(() => {
+                    particle.remove();
+                }, 1000);
+            }
+            
+            // Add particle animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes particleFloat {
+                    0% { 
+                        transform: translate(-50%, -50%) scale(1); 
+                        opacity: 1;
+                    }
+                    100% { 
+                        transform: translate(
+                            ${Math.random() * 200 - 100}px, 
+                            ${Math.random() * 200 - 100}px
+                        ) scale(0); 
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+            setTimeout(() => style.remove(), 1000);
+        }
+
+        // Create hologram explosion effect
+        function createHologramExplosion() {
+            const hologram = document.querySelector('.hologram-container');
+            const particles = ['✨', '🌟', '⭐', '💫', '☄️'];
+            
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.innerHTML = particles[Math.floor(Math.random() * particles.length)];
+                particle.style.position = 'absolute';
+                particle.style.fontSize = Math.random() * 20 + 10 + 'px';
+                particle.style.left = '50%';
+                particle.style.top = '50%';
+                particle.style.zIndex = '5';
+                particle.style.animation = `explode ${Math.random() * 1.5 + 0.5}s forwards`;
+                
+                hologram.appendChild(particle);
+                
+                setTimeout(() => {
+                    particle.remove();
+                }, 1500);
+            }
+            
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes explode {
+                    0% { 
+                        transform: translate(-50%, -50%) scale(1); 
+                        opacity: 1;
+                    }
+                    100% { 
+                        transform: translate(
+                            ${Math.random() * 400 - 200}px, 
+                            ${Math.random() * 400 - 200}px
+                        ) scale(0); 
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+            setTimeout(() => style.remove(), 1500);
+        }
+
+        // Play magical sound
+        function playMagicalSound() {
+            // Create a simple synth sound for magic effect
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
+                oscillator.frequency.exponentialRampToValueAtTime(1046.50, audioContext.currentTime + 0.5); // C6
+                
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) {
+                console.log("Audio context not supported");
+            }
+        }
+
+        // Secret message modal
+        function showSecretMessage() {
+            const modal = document.getElementById('secretModal');
+            modal.style.display = 'flex';
+            
+            // Create magical portal effect
+            createPortalEffect();
+            
+            // Change hologram color
+            const hologram = document.querySelector('.hologram-heart');
+            hologram.style.filter = 'drop-shadow(0 0 80px rgba(0, 255, 255, 0.8))';
+            setTimeout(() => {
+                hologram.style.filter = 'drop-shadow(0 0 40px rgba(255, 20, 147, 0.7))';
+            }, 3000);
+        }
+
+        function closeModal() {
+            document.getElementById('secretModal').style.display = 'none';
+        }
+
+        // Create portal effect for modal
+        function createPortalEffect() {
+            const modal = document.getElementById('secretModal');
+            const portal = document.createElement('div');
+            portal.style.position = 'absolute';
+            portal.style.width = '100%';
+            portal.style.height = '100%';
+            portal.style.background = 'radial-gradient(circle, transparent 30%, rgba(0, 255, 255, 0.2) 70%)';
+            portal.style.borderRadius = '50%';
+            portal.style.animation = 'portalSpin 2s linear infinite';
+            modal.appendChild(portal);
+            
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes portalSpin {
+                    0% { transform: scale(1) rotate(0deg); }
+                    100% { transform: scale(1.2) rotate(360deg); }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            setTimeout(() => {
+                portal.remove();
+                style.remove();
+            }, 2000);
+        }
+
+        // Change message randomly
+        const messages = [
+            "You are the hologram that materialized in my reality - beautiful, glowing, and impossible to ignore.",
+            "Like a hologram that exists in multiple dimensions, my love for you transcends time and space.",
+            "Every glance at you feels like watching a magical hologram - it takes my breath away every time.",
+            "Our connection is like a holographic projection - visible from every angle, full of depth and color.",
+            "You're the living hologram of perfection in my world - glowing, ethereal, and absolutely real to me."
+        ];
+
+        function changeMessage() {
+            const messageElement = document.getElementById('mainMessage');
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            messageElement.textContent = randomMessage + " 💫";
+            
+            // Add hologram text effect
+            messageElement.style.animation = 'hologramText 1s';
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes hologramText {
+                    0% { text-shadow: 0 0 10px #ff1493; }
+                    50% { text-shadow: 0 0 20px #00ffff, 0 0 30px #ff1493; }
+                    100% { text-shadow: 0 0 10px #ff69b4; }
+                }
+            `;
+            document.head.appendChild(style);
+            setTimeout(() => {
+                messageElement.style.animation = '';
+                style.remove();
+            }, 1000);
+        }
+
+        // Initialize everything
+        window.onload = function() {
+            createStars();
+            createEnergyRings();
+            makeHologramInteractive();
+            
+            // Auto-create energy rings
+            setInterval(() => {
+                createEnergyRings();
+            }, 3000);
+            
+            // Change message every 15 seconds
+            setInterval(changeMessage, 15000);
+            
+            // Make stars twinkle randomly
+            setInterval(() => {
+                const stars = document.querySelectorAll('.star');
+                stars.forEach(star => {
+                    if (Math.random() > 0.7) {
+                        star.style.animationDuration = Math.random() * 2 + 1 + 's';
+                    }
+                });
+            }, 2000);
+        };
+    </script>
+</body>
+</html>
